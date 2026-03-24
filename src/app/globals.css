@@ -1,0 +1,60 @@
+@config "../../tailwind.config.mjs";
+
+@import "tailwindcss";
+@import "tailwind-animations";
+
+@layer base {
+  :root {
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background: #fbf7f2;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, rgba(194, 168, 143, 0.14), transparent 32%),
+      linear-gradient(180deg, #fbf7f2 0%, #f6efe7 100%);
+    color: #2c221b;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+      radial-gradient(rgba(112, 84, 61, 0.06) 0.7px, transparent 0.7px);
+    background-size: auto, 14px 14px;
+    mix-blend-mode: multiply;
+  }
+
+  * {
+    border-color: #d8cab8;
+  }
+
+  ::selection {
+    background: rgba(194, 168, 143, 0.45);
+    color: #2c221b;
+  }
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+}
