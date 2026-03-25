@@ -1,60 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=Montserrat:wght@400&display=swap');
 @config "../../tailwind.config.mjs";
-
 @import "tailwindcss";
-@import "tailwind-animations";
 
 @layer base {
   :root {
-    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    --font-body: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --font-credit: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
   }
-
+  * { box-sizing: border-box; border-color: #e6ddd3; }
   html {
-    background: #fbf7f2;
+    background: #f6f1ea;
+    scrollbar-color: #6d5149 #efe7dd;
   }
-
   body {
     min-height: 100vh;
-    background:
-      radial-gradient(circle at top, rgba(194, 168, 143, 0.14), transparent 32%),
-      linear-gradient(180deg, #fbf7f2 0%, #f6efe7 100%);
-    color: #2c221b;
+    margin: 0;
+    font-family: var(--font-body), system-ui, sans-serif;
+    background: #f6f1ea;
+    color: #28201d;
   }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.3;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
-      radial-gradient(rgba(112, 84, 61, 0.06) 0.7px, transparent 0.7px);
-    background-size: auto, 14px 14px;
-    mix-blend-mode: multiply;
+  body::-webkit-scrollbar,
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
   }
-
-  * {
-    border-color: #d8cab8;
+  body::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-track {
+    background: #efe7dd;
   }
-
-  ::selection {
-    background: rgba(194, 168, 143, 0.45);
-    color: #2c221b;
+  body::-webkit-scrollbar-thumb,
+  html::-webkit-scrollbar-thumb {
+    background: #6d5149;
+    border-radius: 999px;
+    border: 2px solid #efe7dd;
   }
+  body::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:hover {
+    background: #5e453e;
+  }
+  img, video { display: block; }
+  a { color: inherit; text-decoration: none; }
+  summary::-webkit-details-marker { display: none; }
+  ::selection { background: rgba(109, 81, 73, 0.18); color: #2b211d; }
+}
 
-  a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+@layer components {
+  .section-kicker {
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgb(109 81 73 / 0.62);
+  }
+  .section-title {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    line-height: 0.94;
+    letter-spacing: -0.06em;
+    color: #6d5149;
+  }
+  .footer-credit {
+    font-family: var(--font-credit), 'Segoe UI', system-ui, sans-serif;
+    font-weight: 400;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display), Georgia, serif;
+  .font-display { font-family: var(--font-display), Georgia, serif; }
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 700ms ease, transform 700ms ease;
   }
+  .reveal-visible { opacity: 1; transform: translateY(0); }
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hero-pan-active {
+    animation: heroPan 10s ease-in-out both;
+  }
+  .hero-pan-idle {
+    transform: scale(1.03);
+  }
+}
 
-  .font-body {
-    font-family: var(--font-body), system-ui, sans-serif;
-  }
+@keyframes heroPan {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1.4%, -1.2%, 0); }
+  100% { transform: scale(1.04) translate3d(1%, 0.6%, 0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }

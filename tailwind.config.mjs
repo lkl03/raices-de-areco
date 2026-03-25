@@ -4,20 +4,18 @@ const config = {
   theme: {
     extend: {
       colors: {
-        raices: {
-          canvas: '#fbf7f2',
-          paper: '#f6efe7',
-          sand: '#e8dbc9',
-          clay: '#c2a88f',
-          bark: '#7c614d',
-          soil: '#614a39',
-          ink: '#2c221b',
-          muted: '#716254',
-          line: '#d8cab8'
-        }
-      }
-    }
-  }
+        brand: {
+          ivory: '#f6f1ea',
+          white: '#fffdf9',
+          cream: '#f1eae2',
+          line: '#e6ddd3',
+          earth: '#6d5149',
+          ink: '#28201d',
+          muted: '#6e655f',
+          forest: '#435f50',
+        },
+      },
+    },
+  },
 };
-
 export default config;
